@@ -1,0 +1,308 @@
+/* Leadership & Board — Parade Rest Virginia */
+/* Page-specific styles — uses brand.css variables only */
+
+/* ========================================
+   HERO
+   ======================================== */
+
+.leadership-hero {
+  position: relative;
+  min-height: 55vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding-top: 72px;
+}
+
+.leadership-hero-image-wrapper {
+  position: absolute;
+  inset: 0;
+}
+
+.leadership-hero-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.leadership-hero-content {
+  position: relative;
+  z-index: 2;
+  padding-top: var(--space-24);
+  padding-bottom: var(--section-padding);
+}
+
+.leadership-hero-text {
+  max-width: 40rem;
+}
+
+.leadership-hero-label {
+  color: var(--color-secondary-fixed, #ffdea3);
+}
+
+.leadership-hero-text h1 {
+  color: var(--color-on-primary);
+  margin-bottom: var(--space-6);
+}
+
+.leadership-hero-sub {
+  color: var(--color-surface-container-highest);
+  font-size: var(--text-title-lg);
+  font-weight: 400;
+  line-height: var(--lh-title);
+  max-width: 36rem;
+}
+
+@media (min-width: 769px) {
+  .leadership-hero {
+    min-height: 60vh;
+  }
+
+  .leadership-hero-text {
+    max-width: 48rem;
+    margin-left: var(--space-8);
+  }
+}
+
+/* ========================================
+   EXECUTIVE DIRECTOR — Featured profile
+   ======================================== */
+
+.director-layout {
+  display: grid;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.director-photo-wrapper {
+  max-width: 20rem;
+}
+
+.director-photo-placeholder {
+  aspect-ratio: 4 / 5;
+}
+
+.director-info h2 {
+  margin-bottom: var(--space-6);
+}
+
+.director-pending {
+  background-color: var(--color-surface-container-low);
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  font-style: italic;
+  color: var(--color-on-surface-variant);
+}
+
+.director-email {
+  margin-top: var(--space-6);
+}
+
+.director-email a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.director-email a:hover {
+  color: var(--color-primary-container);
+}
+
+@media (min-width: 769px) {
+  .director-layout {
+    grid-template-columns: 20rem 1fr;
+    gap: var(--space-16);
+    margin-left: var(--asymmetric-left);
+    margin-right: var(--asymmetric-right);
+  }
+}
+
+/* ========================================
+   PHOTO PLACEHOLDER — Shared pattern
+   ======================================== */
+
+.photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  background-color: var(--color-surface-container);
+  border-radius: var(--radius-md);
+  color: var(--color-on-surface-variant);
+  text-align: center;
+  padding: var(--space-6);
+  width: 100%;
+  height: 100%;
+}
+
+.placeholder-icon {
+  color: var(--color-outline);
+  opacity: 0.5;
+}
+
+.placeholder-label {
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--color-outline);
+}
+
+.placeholder-sublabel {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  color: var(--color-outline);
+}
+
+/* ========================================
+   BOARD MEMBERS GRID
+   ======================================== */
+
+.board-section h2 {
+  margin-bottom: var(--space-4);
+}
+
+.board-intro {
+  max-width: 48rem;
+  margin-bottom: var(--space-12);
+}
+
+.board-grid {
+  display: grid;
+  gap: var(--space-8);
+  grid-template-columns: 1fr;
+}
+
+.board-card {
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow var(--transition-slow);
+}
+
+.board-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.board-photo-wrapper {
+  width: 100%;
+}
+
+.board-photo-placeholder {
+  aspect-ratio: 4 / 5;
+  min-height: 200px;
+}
+
+.board-card-content {
+  padding: var(--space-6);
+}
+
+.board-card-content h3 {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-h3);
+}
+
+.board-title {
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  color: var(--color-secondary);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-label);
+  margin-bottom: var(--space-3);
+}
+
+.board-bio {
+  font-size: var(--text-body-sm);
+  color: var(--color-on-surface-variant);
+  margin-bottom: 0;
+}
+
+@media (min-width: 480px) {
+  .board-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 769px) {
+  .board-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .board-photo-placeholder {
+    min-height: 240px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .board-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ========================================
+   ORGANIZATIONAL PARTNERS
+   ======================================== */
+
+.partners-content h2 {
+  margin-bottom: var(--space-6);
+}
+
+.partners-content p {
+  background-color: var(--color-surface-container-low);
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  font-style: italic;
+  color: var(--color-on-surface-variant);
+}
+
+/* ========================================
+   JOIN THE BOARD CTA
+   ======================================== */
+
+.join-board-content {
+  text-align: center;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.join-board-content h2 {
+  color: var(--color-on-primary);
+  margin-bottom: var(--space-6);
+}
+
+.join-board-text {
+  color: var(--color-surface-container-highest);
+  font-size: var(--text-title-lg);
+  line-height: var(--lh-title);
+  margin-bottom: var(--space-8);
+}
+
+.join-board-btn {
+  background: var(--color-surface-container-lowest);
+  color: var(--color-primary);
+}
+
+.join-board-btn:hover {
+  background: var(--color-surface-container-high);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-button-hover);
+}
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .board-card:hover {
+    box-shadow: none;
+  }
+
+  .join-board-btn:hover {
+    transform: none;
+  }
+}

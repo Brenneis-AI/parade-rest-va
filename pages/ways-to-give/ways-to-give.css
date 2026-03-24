@@ -1,0 +1,864 @@
+/* Ways to Give — Parade Rest Virginia */
+/* SB7 Conversion Page — Primary Donation Page */
+/* Navy Spread #2 — twin anchor with homepage Impact Stats */
+
+/* ========================================
+   NAVIGATION (shared pattern)
+   ======================================== */
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4rem;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.nav-logo-text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.125rem;
+  color: var(--color-primary);
+  letter-spacing: var(--ls-h2);
+}
+
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.nav-item-dropdown {
+  position: relative;
+}
+
+.nav-link-trigger,
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-tracking-wide);
+  background: none;
+  border: none;
+  cursor: pointer;
+  min-height: var(--touch-target-min);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-link-trigger:hover,
+.nav-link:hover {
+  background-color: var(--color-surface-container-low);
+}
+
+.dropdown-chevron {
+  transition: transform var(--transition-fast);
+}
+
+.dropdown-panel {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  min-width: 220px;
+  padding: var(--space-2);
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-ambient);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+  z-index: 60;
+}
+
+.dropdown-panel.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-panel a {
+  display: block;
+  padding: 0.625rem 0.75rem;
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  font-weight: 400;
+  color: var(--color-on-surface-variant);
+  border-radius: var(--radius-default);
+  transition: background-color var(--transition-fast);
+  text-decoration: none;
+}
+
+.dropdown-panel a:hover {
+  background-color: var(--color-surface-container-low);
+  color: var(--color-primary);
+}
+
+.nav-ctas {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.nav-cta-secondary {
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+}
+
+.nav-cta-primary {
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+}
+
+.nav-scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0px 4px 20px rgba(17, 29, 39, 0.04);
+}
+
+/* Hamburger */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 2;
+  padding: 0.5rem;
+}
+
+.hamburger-line {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: var(--color-primary);
+  border-radius: 2px;
+  transition: all var(--transition-fast);
+}
+
+/* ========================================
+   MOBILE MENU OVERLAY
+   ======================================== */
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  background-color: var(--color-primary);
+  z-index: 100;
+  overflow-y: auto;
+  padding: var(--space-6);
+  transform: translateX(100%);
+  transition: transform var(--transition-base);
+}
+
+.mobile-menu.is-open {
+  transform: translateX(0);
+}
+
+.mobile-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-12);
+}
+
+.mobile-menu-header .nav-logo-text {
+  color: var(--color-on-primary);
+}
+
+.mobile-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  color: var(--color-on-primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.mobile-menu-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.mobile-dropdown-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.75rem 0;
+  font-family: var(--font-body);
+  font-size: var(--text-title-lg);
+  font-weight: 600;
+  color: var(--color-on-primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  min-height: var(--touch-target-min);
+}
+
+.mobile-chevron {
+  font-size: 1.25rem;
+  font-weight: 300;
+  transition: transform var(--transition-fast);
+}
+
+.mobile-nav-group.is-open .mobile-chevron {
+  transform: rotate(45deg);
+}
+
+.mobile-submenu {
+  display: none;
+  flex-direction: column;
+  padding-left: var(--space-6);
+  padding-bottom: var(--space-4);
+}
+
+.mobile-nav-group.is-open .mobile-submenu {
+  display: flex;
+}
+
+.mobile-submenu a {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 400;
+  color: var(--color-surface-container-highest);
+  text-decoration: none;
+  min-height: var(--touch-target-min);
+}
+
+.mobile-submenu a:hover {
+  color: var(--color-on-primary);
+}
+
+.mobile-nav-link {
+  display: block;
+  padding: 0.75rem 0;
+  font-family: var(--font-body);
+  font-size: var(--text-title-lg);
+  font-weight: 600;
+  color: var(--color-on-primary);
+  text-decoration: none;
+  min-height: var(--touch-target-min);
+}
+
+.mobile-menu-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-12);
+}
+
+/* ========================================
+   HERO — Navy Spread
+   ======================================== */
+
+.wtg-hero {
+  position: relative;
+  min-height: 80vh;
+  min-height: 80svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.wtg-hero-image-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.wtg-hero-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wtg-hero-content {
+  position: relative;
+  z-index: 2;
+  padding-top: 6rem;
+  padding-bottom: var(--section-padding);
+}
+
+.wtg-hero-text {
+  max-width: 40rem;
+}
+
+.wtg-hero-text h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  font-weight: 900;
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  color: var(--color-on-primary);
+  margin-bottom: var(--space-6);
+}
+
+.wtg-hero-sub {
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+  color: var(--color-surface-container-highest);
+  margin-bottom: var(--space-8);
+  max-width: 36rem;
+}
+
+.wtg-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+/* ========================================
+   PROBLEM — Why Your Support Is Needed
+   ======================================== */
+
+.wtg-problem .pull-quote {
+  margin: var(--space-8) 0;
+  padding-left: var(--space-6);
+  position: relative;
+}
+
+.wtg-problem .pull-quote::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--gradient-primary);
+  border-radius: 2px;
+}
+
+.wtg-problem .pull-quote p {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-primary);
+}
+
+/* ========================================
+   IMPACT STORYTELLING
+   ======================================== */
+
+.wtg-impact-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+  margin-top: var(--space-8);
+}
+
+.wtg-tier-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.wtg-tier-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding: var(--space-4) var(--space-6);
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-md);
+  transition: box-shadow var(--transition-slow);
+}
+
+.wtg-tier-item:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.wtg-tier-amount {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 800;
+  color: var(--color-primary);
+  white-space: nowrap;
+  min-width: 4.5rem;
+  flex-shrink: 0;
+}
+
+.wtg-tier-item p {
+  color: var(--color-on-surface-variant);
+  margin-bottom: 0;
+}
+
+.wtg-impact-visual {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.wtg-impact-photo {
+  border-radius: var(--radius-md);
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  aspect-ratio: 3 / 2;
+}
+
+.wtg-stat-callout {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-md);
+}
+
+.wtg-stat-callout .stat-number {
+  font-size: var(--text-h1);
+  flex-shrink: 0;
+}
+
+.wtg-stat-equals {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 700;
+  color: var(--color-secondary);
+  flex-shrink: 0;
+}
+
+.wtg-stat-desc {
+  font-family: var(--font-body);
+  font-size: var(--text-title-lg);
+  font-weight: 600;
+  color: var(--color-on-surface);
+  line-height: var(--lh-title);
+}
+
+/* ========================================
+   FUND ALLOCATION
+   ======================================== */
+
+.wtg-allocation-cta {
+  margin-top: var(--space-8);
+}
+
+/* ========================================
+   GIVING TIERS — Navy Spread
+   ======================================== */
+
+.wtg-tiers-label {
+  color: var(--color-secondary-container);
+}
+
+.wtg-tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.wtg-tier-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-8) var(--space-6);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+}
+
+.wtg-tier-card:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+.wtg-tier-featured {
+  background: rgba(253, 191, 45, 0.12);
+  position: relative;
+}
+
+.wtg-tier-featured::after {
+  content: 'Most Popular';
+  position: absolute;
+  top: -0.625rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  font-family: var(--font-body);
+  font-size: var(--text-label-sm);
+  font-weight: 600;
+  letter-spacing: var(--ls-label-sm);
+  text-transform: uppercase;
+  padding: 0.2rem 0.75rem;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.wtg-tier-card-amount {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: 900;
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
+  color: var(--color-on-primary);
+  margin-bottom: var(--space-2);
+}
+
+.wtg-tier-card-name {
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  font-weight: 500;
+  color: var(--color-surface-container-highest);
+  letter-spacing: var(--ls-tracking-wide);
+  text-transform: uppercase;
+}
+
+.wtg-custom-note {
+  text-align: center;
+  color: var(--color-surface-container-highest);
+  font-style: italic;
+  margin-bottom: var(--space-8);
+}
+
+.wtg-tiers-cta {
+  text-align: center;
+}
+
+.wtg-donate-btn {
+  font-size: var(--text-body);
+  padding: 1rem 3rem;
+}
+
+.wtg-donate-note {
+  margin-top: var(--space-4);
+  font-size: var(--text-body-sm);
+  color: var(--color-surface-container-highest);
+  opacity: 0.7;
+}
+
+/* ========================================
+   RECURRING DONATION
+   ======================================== */
+
+.wtg-recurring-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.wtg-recurring-text p {
+  margin-bottom: var(--space-8);
+}
+
+.wtg-recurring-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-12) var(--space-8);
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-md);
+}
+
+.wtg-recurring-stat .stat-number {
+  margin-bottom: var(--space-4);
+}
+
+.wtg-recurring-stat-label {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 500;
+  color: var(--color-on-surface-variant);
+  max-width: 20rem;
+}
+
+/* ========================================
+   MEMORIAL / HONOR GIVING
+   ======================================== */
+
+.wtg-honor p {
+  max-width: 42rem;
+}
+
+/* ========================================
+   DONOR RECOGNITION
+   ======================================== */
+
+.wtg-recognition-intro {
+  margin-bottom: var(--space-8);
+  max-width: 42rem;
+}
+
+.wtg-recognition-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+.wtg-recognition-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-md);
+}
+
+.wtg-recognition-icon {
+  flex-shrink: 0;
+  margin-top: var(--space-1);
+}
+
+.wtg-recognition-item h3 {
+  font-size: var(--text-title-lg);
+  font-family: var(--font-body);
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+.wtg-recognition-item p {
+  color: var(--color-on-surface-variant);
+  margin-bottom: 0;
+}
+
+/* ========================================
+   DONOR TESTIMONIALS
+   ======================================== */
+
+.wtg-testimonials-placeholder {
+  padding: var(--space-12) var(--space-8);
+  background-color: var(--color-surface-container-low);
+  border-radius: var(--radius-md);
+  text-align: center;
+  color: var(--color-text-lighter);
+  font-style: italic;
+  margin-top: var(--space-8);
+}
+
+/* ========================================
+   FINAL CTA — Donate Now
+   ======================================== */
+
+.wtg-final-content {
+  text-align: center;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.wtg-final-content h2 {
+  color: var(--color-on-primary);
+  margin-bottom: var(--space-6);
+}
+
+.wtg-final-text {
+  color: var(--color-surface-container-highest);
+  margin-bottom: var(--space-8);
+}
+
+.wtg-final-btn {
+  font-size: var(--text-body);
+  padding: 1rem 3rem;
+  margin-bottom: var(--space-6);
+}
+
+.wtg-tax-note {
+  font-size: var(--text-body-sm);
+  color: var(--color-surface-container-highest);
+  opacity: 0.8;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+
+.footer-heading {
+  color: var(--color-on-primary);
+  margin-bottom: var(--space-4);
+  font-size: var(--text-title-lg);
+}
+
+.footer-links li {
+  margin-bottom: var(--space-3);
+}
+
+.footer-links a {
+  color: var(--color-surface-container-highest);
+  font-size: var(--text-body-sm);
+  transition: color var(--transition-fast);
+}
+
+.footer-links a:hover {
+  color: var(--color-on-primary);
+}
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.footer-contact a,
+.footer-contact span {
+  color: var(--color-surface-container-highest);
+  font-size: var(--text-body-sm);
+  transition: color var(--transition-fast);
+}
+
+.footer-contact a:hover {
+  color: var(--color-on-primary);
+}
+
+.footer-social {
+  display: flex;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  color: var(--color-surface-container-highest);
+  transition: color var(--transition-fast);
+}
+
+.footer-social a:hover {
+  color: var(--color-on-primary);
+}
+
+.footer-bottom {
+  padding-top: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: center;
+  text-align: center;
+}
+
+.footer-legal {
+  display: flex;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.footer-legal a {
+  color: var(--color-surface-container-highest);
+  font-size: var(--text-body-sm);
+  transition: color var(--transition-fast);
+}
+
+.footer-legal a:hover {
+  color: var(--color-on-primary);
+}
+
+.footer-copyright {
+  color: var(--color-surface-container-highest);
+  font-size: var(--text-caption);
+  opacity: 0.7;
+}
+
+/* ========================================
+   RESPONSIVE — Tablet+
+   ======================================== */
+
+@media (min-width: 769px) {
+  .nav-links {
+    display: flex;
+  }
+
+  .nav-ctas {
+    display: flex;
+  }
+
+  .hamburger {
+    display: none;
+  }
+
+  .nav-inner {
+    height: 4.5rem;
+  }
+
+  .wtg-impact-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+  }
+
+  .wtg-tiers-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .wtg-recurring-layout {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: var(--space-16);
+  }
+
+  .wtg-recognition-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wtg-tier-amount {
+    min-width: 5.5rem;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY — Reduced motion
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .wtg-tier-card:hover {
+    transform: none;
+  }
+
+  .wtg-tier-item:hover {
+    box-shadow: none;
+  }
+}

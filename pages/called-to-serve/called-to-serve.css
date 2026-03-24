@@ -1,0 +1,378 @@
+/* Called to Serve — Parade Rest Virginia */
+/* Youth military preparation — energetic but dignified */
+
+/* ========================================
+   HERO
+   ======================================== */
+
+.cts-hero {
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.cts-hero-image-wrapper {
+  position: absolute;
+  inset: 0;
+}
+
+.cts-hero-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cts-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--hero-scrim);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.cts-hero-content {
+  position: relative;
+  z-index: 10;
+  padding-top: calc(72px + var(--section-padding));
+  padding-bottom: var(--section-padding);
+}
+
+.cts-hero-text {
+  max-width: 42rem;
+}
+
+.cts-hero-text .chip {
+  margin-bottom: var(--space-6);
+}
+
+.cts-hero-text h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: 800;
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
+  color: var(--color-on-primary);
+  margin-bottom: var(--space-6);
+}
+
+.cts-hero-sub {
+  font-family: var(--font-body);
+  font-size: var(--text-title-lg);
+  font-weight: 400;
+  line-height: var(--lh-title);
+  color: var(--color-surface-container-highest);
+  max-width: 38rem;
+}
+
+@media (min-width: 769px) {
+  .cts-hero {
+    min-height: 75vh;
+  }
+
+  .cts-hero-text {
+    max-width: 50rem;
+    margin-left: var(--space-8);
+  }
+}
+
+/* ========================================
+   SECTION 2 — What Is Called to Serve
+   ======================================== */
+
+.cts-program-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+}
+
+.cts-program-content h2 {
+  margin-bottom: var(--space-8);
+}
+
+.cts-program-image {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.cts-program-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (min-width: 769px) {
+  .cts-program-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+    align-items: start;
+  }
+
+  .cts-program-content {
+    grid-column: 1 / 2;
+  }
+
+  .cts-program-image {
+    grid-column: 2 / 3;
+    grid-row: 1 / 3;
+    position: sticky;
+    top: calc(72px + var(--space-8));
+  }
+
+  .cts-program-content-continued {
+    grid-column: 1 / 2;
+  }
+}
+
+/* ========================================
+   SECTION 3 — Upcoming Event
+   ======================================== */
+
+.cts-event-layout {
+  max-width: 52rem;
+}
+
+.cts-event-content {
+  margin-bottom: var(--space-8);
+}
+
+.cts-event-content h2 {
+  margin-bottom: var(--space-4);
+}
+
+.cts-event-card .card-content {
+  padding: var(--space-8);
+}
+
+.cts-event-details {
+  display: flex;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+  align-items: flex-start;
+}
+
+.cts-event-date-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 5rem;
+  padding: var(--space-4) var(--space-6);
+  background-color: var(--color-surface-container-low);
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.cts-event-month {
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+.cts-event-day {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--color-primary);
+}
+
+.cts-event-year {
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.cts-event-info h3 {
+  margin-bottom: var(--space-4);
+}
+
+.cts-event-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.cts-event-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  color: var(--color-on-surface-variant);
+}
+
+.cts-event-meta-item svg {
+  flex-shrink: 0;
+  color: var(--color-secondary);
+}
+
+.cts-event-note {
+  font-size: var(--text-body-sm);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+@media (max-width: 480px) {
+  .cts-event-details {
+    flex-direction: column;
+  }
+}
+
+@media (min-width: 481px) {
+  .cts-event-date-block {
+    flex-direction: column;
+    gap: 0;
+    width: auto;
+  }
+}
+
+/* ========================================
+   SECTION 4 — How to Participate
+   ======================================== */
+
+.cts-participate-content h2 {
+  margin-bottom: var(--space-8);
+}
+
+.cts-participate-content h3 {
+  font-size: var(--text-title-lg);
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--color-on-surface);
+  margin-bottom: var(--space-4);
+}
+
+.cts-participate-content .btn {
+  margin-top: var(--space-8);
+}
+
+/* Pull quote visual break */
+.cts-pullquote {
+  margin: var(--space-12) 0;
+  padding-left: var(--space-8);
+  position: relative;
+  font-size: var(--text-h3);
+  line-height: 1.3;
+}
+
+.cts-pullquote::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--gradient-primary);
+  border-radius: 2px;
+}
+
+.cts-pullquote p {
+  margin-bottom: 0;
+  color: var(--color-primary);
+}
+
+/* ========================================
+   SECTION 5 — Mentor CTA
+   Full-bleed navy section
+   ======================================== */
+
+.cts-mentor-section {
+  background: var(--gradient-primary);
+  padding-top: var(--section-padding);
+  padding-bottom: var(--section-padding);
+}
+
+.cts-mentor-layout {
+  max-width: 44rem;
+}
+
+.cts-mentor-label {
+  color: var(--color-secondary-fixed);
+}
+
+.cts-mentor-content h2 {
+  color: var(--color-on-primary);
+  margin-bottom: var(--space-6);
+}
+
+.cts-mentor-content p {
+  color: var(--color-surface-container-highest);
+  font-size: var(--text-title-lg);
+  line-height: var(--lh-title);
+  margin-bottom: var(--space-8);
+}
+
+.cts-mentor-content .btn-primary {
+  background: var(--color-surface-container-lowest);
+  color: var(--color-primary);
+}
+
+.cts-mentor-content .btn-primary:hover {
+  background: var(--color-surface-container-high);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-button-hover);
+}
+
+/* ========================================
+   SECTION 6 — Impact Stats
+   ======================================== */
+
+.cts-impact-content h2 {
+  margin-bottom: var(--space-8);
+}
+
+.cts-impact-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-8);
+  margin-top: var(--space-12);
+  margin-bottom: var(--space-8);
+}
+
+.cts-impact-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-8) var(--space-4);
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-md);
+}
+
+.cts-impact-stat .stat-number {
+  font-size: var(--text-h1);
+  margin-bottom: var(--space-2);
+}
+
+.cts-impact-note {
+  text-align: center;
+  font-style: italic;
+}
+
+@media (max-width: 480px) {
+  .cts-impact-stats {
+    grid-template-columns: 1fr;
+  }
+}
+/* Note: kept max-width: 480px — converting to min-width would require refactoring the base grid definition */
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cts-hero-overlay {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .cts-mentor-content .btn-primary:hover {
+    transform: none;
+  }
+}

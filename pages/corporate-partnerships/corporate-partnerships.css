@@ -1,0 +1,600 @@
+/* Corporate Partnerships & Sponsorships — Parade Rest Virginia */
+/* SB7 conversion page — B2B audience, professional, aspirational */
+
+/* ========================================
+   HERO
+   ======================================== */
+
+.cp-hero {
+  position: relative;
+  min-height: 75vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.cp-hero-image-wrapper {
+  position: absolute;
+  inset: 0;
+}
+
+.cp-hero-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cp-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--hero-scrim);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.cp-hero-content {
+  position: relative;
+  z-index: 10;
+  padding-top: calc(72px + var(--section-padding));
+  padding-bottom: var(--section-padding);
+}
+
+.cp-hero-text {
+  max-width: 42rem;
+}
+
+.cp-hero-text .chip {
+  margin-bottom: var(--space-6);
+}
+
+.cp-hero-text h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: 800;
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
+  color: var(--color-on-primary);
+  margin-bottom: var(--space-6);
+}
+
+.cp-hero-sub {
+  font-family: var(--font-body);
+  font-size: var(--text-title-lg);
+  font-weight: 400;
+  line-height: var(--lh-title);
+  color: var(--color-surface-container-highest);
+  max-width: 38rem;
+  margin-bottom: var(--space-8);
+}
+
+.cp-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+@media (min-width: 769px) {
+  .cp-hero {
+    min-height: 80vh;
+  }
+
+  .cp-hero-text {
+    max-width: 50rem;
+    margin-left: var(--space-8);
+  }
+}
+
+/* ========================================
+   PROBLEM SECTION — Why Partner
+   ======================================== */
+
+.cp-problem-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-16);
+}
+
+.cp-problem-text {
+  max-width: 44rem;
+}
+
+.cp-problem-text h2 {
+  margin-bottom: var(--space-8);
+}
+
+/* Stat callout — visual break */
+.cp-stat-callout {
+  background: var(--gradient-primary);
+  border-radius: var(--radius-md);
+  padding: var(--space-8) var(--space-12);
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin: var(--space-8) 0;
+}
+
+.cp-stat-number {
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: var(--ls-display);
+  color: var(--color-on-primary);
+}
+
+.cp-stat-text {
+  font-family: var(--font-body);
+  font-size: var(--text-title-lg);
+  font-weight: 500;
+  line-height: var(--lh-title);
+  color: var(--color-surface-container-highest);
+}
+
+/* Benefits list */
+.cp-problem-benefits {
+  background-color: var(--color-surface-container-low);
+  border-radius: var(--radius-md);
+  padding: var(--space-8);
+}
+
+.cp-problem-benefits h3 {
+  font-size: var(--text-h3);
+  margin-bottom: var(--space-8);
+}
+
+.cp-benefits-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.cp-benefits-list li {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+  color: var(--color-on-surface-variant);
+  padding-left: var(--space-6);
+  position: relative;
+}
+
+.cp-benefits-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-secondary-container);
+  border-radius: var(--radius-full);
+}
+
+.cp-benefits-list li strong {
+  color: var(--color-on-surface);
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+@media (min-width: 769px) {
+  .cp-problem-layout {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: start;
+  }
+}
+
+/* ========================================
+   PARTNERSHIP TIERS
+   ======================================== */
+
+.cp-tiers-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  margin-top: var(--space-12);
+}
+
+.cp-tier-card {
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-md);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  transition: box-shadow var(--transition-slow);
+  position: relative;
+}
+
+.cp-tier-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Featured tier highlight */
+.cp-tier-featured {
+  background: var(--gradient-primary);
+  color: var(--color-on-primary);
+}
+
+.cp-tier-featured h3,
+.cp-tier-featured .cp-tier-name {
+  color: var(--color-on-primary);
+}
+
+.cp-tier-featured .cp-tier-price {
+  color: var(--color-on-primary);
+}
+
+.cp-tier-featured .cp-tier-period {
+  color: var(--color-surface-container-highest);
+}
+
+.cp-tier-featured .cp-tier-features li {
+  color: var(--color-surface-container-highest);
+}
+
+.cp-tier-featured .cp-tier-features li::before {
+  background-color: var(--color-secondary-container);
+}
+
+/* Featured badge */
+.cp-tier-badge {
+  position: absolute;
+  top: 0;
+  right: var(--space-8);
+  background-color: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  font-family: var(--font-body);
+  font-size: var(--text-label-sm);
+  font-weight: 600;
+  letter-spacing: var(--ls-label-sm);
+  text-transform: uppercase;
+  padding: var(--space-1) var(--space-4);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+}
+
+/* Premium tier */
+.cp-tier-premium {
+  background-color: var(--color-surface-container);
+}
+
+.cp-tier-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.cp-tier-name {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  line-height: var(--lh-h3);
+  color: var(--color-primary);
+}
+
+.cp-tier-price {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 800;
+  line-height: var(--lh-h2);
+  color: var(--color-primary);
+}
+
+.cp-tier-period {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 400;
+  color: var(--color-on-surface-variant);
+}
+
+.cp-tier-features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.cp-tier-features li {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+  color: var(--color-on-surface-variant);
+  padding-left: var(--space-6);
+  position: relative;
+}
+
+.cp-tier-features li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-secondary);
+  border-radius: var(--radius-full);
+}
+
+.cp-tier-card .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+@media (min-width: 769px) {
+  .cp-tiers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cp-tiers-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .cp-tier-card {
+    min-height: 28rem;
+  }
+}
+
+/* Tiers supporting image */
+.cp-tiers-image {
+  margin-top: var(--space-12);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.cp-tiers-image img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  max-height: 24rem;
+}
+
+/* ========================================
+   SPONSORSHIP OPPORTUNITIES
+   ======================================== */
+
+.cp-sponsor-intro {
+  max-width: 44rem;
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-12);
+}
+
+.cp-sponsor-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+.cp-sponsor-card {
+  background-color: var(--color-surface-container-low);
+  border-radius: var(--radius-md);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  transition: box-shadow var(--transition-slow);
+}
+
+.cp-sponsor-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.cp-sponsor-card h3 {
+  font-size: var(--text-h3);
+  margin-bottom: 0;
+}
+
+.cp-sponsor-card p {
+  color: var(--color-on-surface-variant);
+  margin-bottom: 0;
+  flex: 1;
+}
+
+.cp-sponsor-card .chip {
+  align-self: flex-start;
+}
+
+.cp-sponsor-cta {
+  text-align: center;
+  margin-top: var(--space-12);
+}
+
+@media (min-width: 769px) {
+  .cp-sponsor-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ========================================
+   CURRENT PARTNERS
+   ======================================== */
+
+.cp-partners-placeholder {
+  background-color: var(--color-surface-container);
+  border-radius: var(--radius-md);
+  padding: var(--space-16) var(--space-8);
+  text-align: center;
+  margin-top: var(--space-8);
+}
+
+.cp-partners-placeholder p:first-child {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: var(--space-2);
+}
+
+/* ========================================
+   INQUIRY FORM
+   ======================================== */
+
+.cp-form-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+}
+
+.cp-form-intro {
+  max-width: 32rem;
+}
+
+.cp-form-intro h2 {
+  margin-bottom: var(--space-6);
+}
+
+.cp-form-intro p {
+  color: var(--color-on-surface-variant);
+  margin-bottom: var(--space-8);
+}
+
+.cp-form-trust {
+  margin-top: var(--space-4);
+}
+
+.cp-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.cp-form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+.cp-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.cp-form-group label {
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+
+.cp-form-group label span[aria-hidden] {
+  color: var(--color-error);
+}
+
+/* Select styling */
+.cp-form select.input-field {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' stroke='%2342474e' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+
+.cp-submit-btn {
+  align-self: flex-start;
+  min-width: 14rem;
+}
+
+/* Form messages */
+.cp-form-messages {
+  margin-top: var(--space-4);
+}
+
+.cp-form-success {
+  color: var(--color-primary);
+  font-weight: 500;
+  background-color: var(--color-surface-container-low);
+  padding: var(--space-6);
+  border-radius: var(--radius-sm);
+}
+
+.cp-form-error {
+  color: var(--color-error);
+  font-weight: 500;
+  background-color: var(--color-error-container);
+  padding: var(--space-6);
+  border-radius: var(--radius-sm);
+}
+
+.cp-form-error a {
+  color: var(--color-on-error-container);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (min-width: 769px) {
+  .cp-form-layout {
+    grid-template-columns: 1fr 1.5fr;
+    align-items: start;
+  }
+
+  .cp-form-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ========================================
+   FINAL CTA — Transformation
+   ======================================== */
+
+.cp-final-cta {
+  text-align: center;
+}
+
+.cp-final-cta-content {
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.cp-final-cta-content h2 {
+  color: var(--color-on-primary);
+  margin-bottom: var(--space-6);
+}
+
+.cp-final-cta-content > p {
+  font-size: var(--text-title-lg);
+  font-weight: 400;
+  line-height: var(--lh-title);
+  color: var(--color-surface-container-highest);
+  margin-bottom: var(--space-8);
+}
+
+.cp-final-cta-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-5);
+  margin-bottom: var(--space-8);
+}
+
+.cp-related-links {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.cp-related-links a {
+  color: var(--color-inverse-primary);
+  font-size: var(--text-body-sm);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color var(--transition-fast);
+}
+
+.cp-related-links a:hover {
+  color: var(--color-on-primary);
+}
+
+.cp-related-links span {
+  color: var(--color-surface-container-highest);
+}
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-tier-card:hover,
+  .cp-sponsor-card:hover {
+    box-shadow: none;
+  }
+}

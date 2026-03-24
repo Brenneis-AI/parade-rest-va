@@ -1,0 +1,387 @@
+/* Events Calendar — Parade Rest Virginia */
+/* Event listing, filters, and community events */
+
+/* ========================================
+   HERO
+   ======================================== */
+
+.events-hero {
+  position: relative;
+  min-height: 60vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.events-hero-image-wrapper {
+  position: absolute;
+  inset: 0;
+}
+
+.events-hero-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.events-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--hero-scrim);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.events-hero-content {
+  position: relative;
+  z-index: 10;
+  padding-top: calc(72px + var(--section-padding));
+  padding-bottom: var(--section-padding);
+}
+
+.events-hero-text {
+  max-width: 40rem;
+}
+
+.events-hero-text h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: 800;
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
+  color: var(--color-on-primary);
+  margin-bottom: var(--space-6);
+}
+
+.events-hero-sub {
+  font-family: var(--font-body);
+  font-size: var(--text-title-lg);
+  font-weight: 400;
+  line-height: var(--lh-title);
+  color: var(--color-surface-container-highest);
+}
+
+@media (min-width: 769px) {
+  .events-hero-text {
+    margin-left: var(--space-8);
+  }
+}
+
+/* ========================================
+   SECTION 2 — Filters
+   ======================================== */
+
+.events-filters {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.filter-label {
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+.filter-select {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' stroke='%2342474e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+
+@media (min-width: 769px) {
+  .events-filters {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ========================================
+   SECTION 3 — Events Listing
+   ======================================== */
+
+.events-listing-intro {
+  margin-bottom: var(--space-12);
+}
+
+.events-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* Event Card */
+.event-card {
+  transition: box-shadow var(--transition-slow);
+}
+
+.event-card .card-content {
+  padding: var(--space-8);
+}
+
+.event-card-layout {
+  display: flex;
+  gap: var(--space-8);
+  align-items: flex-start;
+}
+
+.event-date-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 5rem;
+  padding: var(--space-4) var(--space-6);
+  background-color: var(--color-surface-container-low);
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.event-date-month {
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+.event-date-day {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--color-primary);
+}
+
+.event-date-year {
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.event-card-body {
+  flex: 1;
+}
+
+.event-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.chip-type {
+  background-color: var(--color-surface-container);
+  color: var(--color-on-surface-variant);
+}
+
+.event-card-body h3 {
+  margin-bottom: var(--space-4);
+}
+
+.event-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.event-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  color: var(--color-on-surface-variant);
+}
+
+.event-meta-item svg {
+  flex-shrink: 0;
+  color: var(--color-secondary);
+}
+
+.event-card-body p {
+  margin-bottom: var(--space-4);
+}
+
+@media (max-width: 480px) {
+  .event-card-layout {
+    flex-direction: column;
+  }
+}
+
+@media (min-width: 481px) {
+  .event-date-block {
+    flex-direction: column;
+    gap: 0;
+    width: auto;
+  }
+}
+
+/* Empty state */
+.events-empty-state {
+  padding: var(--space-16) var(--space-8);
+  text-align: center;
+}
+
+.events-empty-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--color-text-muted);
+}
+
+.events-empty-inner p {
+  max-width: 28rem;
+}
+
+/* Placeholder notice */
+.events-placeholder-notice {
+  padding: var(--space-8);
+  background-color: var(--color-surface-container);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.events-placeholder-notice p {
+  font-size: var(--text-body-sm);
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+}
+
+.events-placeholder-notice a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.events-placeholder-notice a:hover {
+  color: var(--color-primary-container);
+}
+
+/* ========================================
+   SECTION 4 — Past Events
+   ======================================== */
+
+.past-events-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  margin-top: var(--space-12);
+}
+
+.past-event-placeholder .card-image {
+  background-color: var(--color-surface-container);
+}
+
+.past-event-placeholder-img {
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+}
+
+.past-event-placeholder .card-content h3 {
+  font-size: var(--text-title-lg);
+  font-family: var(--font-body);
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+@media (min-width: 769px) {
+  .past-events-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ========================================
+   SECTION 5 — Featured Event (5K cross-link)
+   Full-bleed navy
+   ======================================== */
+
+.events-featured-section {
+  background: var(--gradient-primary);
+  padding-top: var(--section-padding);
+  padding-bottom: var(--section-padding);
+}
+
+.events-featured-layout {
+  max-width: 44rem;
+}
+
+.events-featured-label {
+  color: var(--color-secondary-fixed);
+}
+
+.events-featured-content h2 {
+  color: var(--color-on-primary);
+  margin-bottom: var(--space-6);
+}
+
+.events-featured-content p {
+  color: var(--color-surface-container-highest);
+  font-size: var(--text-title-lg);
+  line-height: var(--lh-title);
+  margin-bottom: var(--space-8);
+}
+
+.events-featured-content .btn-primary {
+  background: var(--color-surface-container-lowest);
+  color: var(--color-primary);
+}
+
+.events-featured-content .btn-primary:hover {
+  background: var(--color-surface-container-high);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-button-hover);
+}
+
+/* ========================================
+   SECTION 6 — Submit Event CTA
+   ======================================== */
+
+.events-submit-layout {
+  max-width: 40rem;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.events-submit-content h2 {
+  margin-bottom: var(--space-6);
+}
+
+.events-submit-content p {
+  margin-bottom: var(--space-8);
+}
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .events-hero-overlay {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .events-featured-content .btn-primary:hover {
+    transform: none;
+  }
+}

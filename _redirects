@@ -1,0 +1,22 @@
+# Netlify Redirects — Parade Rest Virginia
+
+# Standard home page redirects
+/pages/home/home.html  /  301
+/pages/home/home       /  301
+
+# Legacy Squarespace URL redirects
+/home                  /  301
+/about-us              /pages/our-story-mission/our-story-mission.html  301
+/people                /pages/leadership-board/leadership-board.html  301
+/finding-the-fallen    /pages/finding-the-fallen/finding-the-fallen.html  301
+/tickets               /pages/tickets-for-veterans/tickets-for-veterans.html  301
+/nickel-for-your-story /pages/nickel-for-your-story/nickel-for-your-story.html  301
+/about-nickel          /pages/nickel-for-your-story/nickel-for-your-story.html  301
+/calledtoserve         /pages/called-to-serve/called-to-serve.html  301
+/called-to-serve       /pages/called-to-serve/called-to-serve.html  301
+/donate                /pages/ways-to-give/ways-to-give.html  301
+/in-the-news           /pages/blog-latest-news/blog-latest-news.html  301
+/veteran-services-1    /pages/programs-hub/programs-hub.html  301
+/we-support            /pages/programs-hub/programs-hub.html  301
+/4of5k-race            /pages/4-our-freedom-5k/4-our-freedom-5k.html  301
+/cart                  /  301

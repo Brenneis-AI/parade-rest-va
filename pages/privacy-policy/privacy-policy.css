@@ -1,0 +1,127 @@
+/* Privacy Policy — Parade Rest Virginia */
+/* Legal page — editorial column layout */
+/* Shares patterns with accessibility-statement.css */
+
+/* ========================================
+   LEGAL HERO — Simple navy header
+   ======================================== */
+
+.legal-hero {
+  padding-top: calc(72px + var(--space-16));
+  padding-bottom: var(--space-12);
+}
+
+.legal-hero h1 {
+  color: var(--color-on-primary);
+  font-size: var(--text-h1);
+  font-weight: 800;
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
+}
+
+/* ========================================
+   LEGAL CONTENT — Editorial column
+   ======================================== */
+
+.legal-content {
+  padding-top: var(--section-padding);
+  padding-bottom: var(--section-padding);
+}
+
+.legal-article {
+  max-width: 48rem;
+}
+
+.legal-article p {
+  color: var(--color-on-surface-variant);
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+  margin-bottom: var(--space-5);
+}
+
+.legal-article h2 {
+  font-size: var(--text-h3);
+  font-weight: 700;
+  line-height: var(--lh-h3);
+  color: var(--color-primary);
+  margin-top: var(--space-12);
+  margin-bottom: var(--space-5);
+}
+
+/* Effective date callout */
+.legal-effective-date {
+  padding: var(--space-4) var(--space-6);
+  background-color: var(--color-surface-container-low);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-body-sm);
+  color: var(--color-on-surface);
+  margin-bottom: var(--space-8);
+}
+
+/* Bulleted list */
+.legal-list {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: var(--space-8);
+}
+
+.legal-list li {
+  position: relative;
+  padding-left: var(--space-6);
+  margin-bottom: var(--space-3);
+  color: var(--color-on-surface-variant);
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+}
+
+.legal-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-secondary);
+}
+
+/* Contact block */
+.legal-contact-block {
+  padding: var(--space-6);
+  background-color: var(--color-surface-container-low);
+  border-radius: var(--radius-md);
+  margin-top: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.legal-contact-block p {
+  margin-bottom: var(--space-2);
+}
+
+.legal-contact-block p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-contact-block a {
+  color: var(--color-primary);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 43, 74, 0.3);
+  text-underline-offset: 2px;
+  transition: text-decoration-color var(--transition-fast);
+}
+
+.legal-contact-block a:hover {
+  text-decoration-color: var(--color-primary);
+}
+
+/* ========================================
+   DESKTOP — 769px+
+   ======================================== */
+
+@media (min-width: 769px) {
+  .legal-hero {
+    padding-top: calc(72px + var(--space-24));
+    padding-bottom: var(--space-16);
+  }
+}

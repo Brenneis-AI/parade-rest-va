@@ -1,0 +1,373 @@
+/* Impact & Transparency — Parade Rest Virginia */
+/* Page-specific styles — uses brand.css variables only */
+
+/* ========================================
+   HERO
+   ======================================== */
+
+.impact-hero {
+  position: relative;
+  min-height: 55vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding-top: 72px;
+}
+
+.impact-hero-image-wrapper {
+  position: absolute;
+  inset: 0;
+}
+
+.impact-hero-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.impact-hero-content {
+  position: relative;
+  z-index: 2;
+  padding-top: var(--space-24);
+  padding-bottom: var(--section-padding);
+}
+
+.impact-hero-text {
+  max-width: 38rem;
+}
+
+.impact-hero-label {
+  color: var(--color-secondary-fixed, #ffdea3);
+}
+
+.impact-hero-text h1 {
+  color: var(--color-on-primary);
+  margin-bottom: var(--space-6);
+}
+
+.impact-hero-sub {
+  color: var(--color-surface-container-highest);
+  font-size: var(--text-title-lg);
+  font-weight: 400;
+  line-height: var(--lh-title);
+  max-width: 34rem;
+}
+
+@media (min-width: 769px) {
+  .impact-hero {
+    min-height: 60vh;
+  }
+
+  .impact-hero-text {
+    max-width: 46rem;
+    margin-left: var(--space-8);
+  }
+}
+
+/* ========================================
+   IMPACT DASHBOARD — Navy background
+   ======================================== */
+
+.dashboard-section h2 {
+  margin-bottom: var(--space-12);
+}
+
+.dashboard-label {
+  color: var(--color-secondary-fixed, #ffdea3);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+
+.dashboard-stat {
+  text-align: center;
+  padding: var(--space-8);
+  background-color: rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-md);
+}
+
+.dashboard-stat-label {
+  color: var(--color-surface-container-highest);
+}
+
+.dashboard-stat .chip {
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 480px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 769px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ========================================
+   FUND ALLOCATION — Bar chart visual
+   ======================================== */
+
+.allocation-layout {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.allocation-text {
+  margin-left: var(--asymmetric-left);
+  margin-right: var(--asymmetric-right);
+}
+
+.allocation-text h2 {
+  margin-bottom: var(--space-8);
+}
+
+.allocation-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.allocation-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.allocation-bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.allocation-bar-label {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+
+.allocation-bar-value {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: var(--ls-h3);
+}
+
+.allocation-bar-track {
+  width: 100%;
+  height: 12px;
+  background-color: var(--color-surface-container-low);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.allocation-bar-fill {
+  height: 100%;
+  width: var(--bar-width, 0%);
+  border-radius: var(--radius-full);
+  transition: width var(--transition-slow);
+}
+
+.allocation-bar-programs {
+  background: var(--gradient-primary);
+}
+
+.allocation-bar-events {
+  background-color: var(--color-secondary);
+}
+
+.allocation-bar-ops {
+  background-color: var(--color-surface-container-high);
+}
+
+.allocation-bar-desc {
+  font-size: var(--text-body-sm);
+  color: var(--color-on-surface-variant);
+  margin-bottom: 0;
+}
+
+.allocation-note {
+  font-size: var(--text-body);
+  color: var(--color-on-surface-variant);
+}
+
+.allocation-image-wrapper {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  align-self: center;
+}
+
+.allocation-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+@media (min-width: 769px) {
+  .allocation-layout {
+    grid-template-columns: 3fr 2fr;
+    gap: var(--space-16);
+    align-items: start;
+  }
+
+  .allocation-text {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: var(--asymmetric-left);
+  }
+
+  .allocation-image-wrapper {
+    margin-right: var(--asymmetric-right);
+    position: sticky;
+    top: calc(72px + var(--space-8));
+  }
+}
+
+/* ========================================
+   ANNUAL HIGHLIGHTS
+   ======================================== */
+
+.highlights-content h2 {
+  margin-bottom: var(--space-8);
+}
+
+.highlights-placeholder {
+  background-color: var(--color-surface-container);
+  padding: var(--space-8);
+  border-radius: var(--radius-md);
+}
+
+.highlights-placeholder p {
+  font-style: italic;
+  color: var(--color-on-surface-variant);
+  margin-bottom: 0;
+}
+
+/* ========================================
+   DONOR ACCOUNTABILITY
+   ======================================== */
+
+.accountability-layout {
+  display: grid;
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.accountability-text h2 {
+  margin-bottom: var(--space-6);
+}
+
+.accountability-text a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.accountability-text a:hover {
+  color: var(--color-primary-container);
+}
+
+.accountability-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-3);
+  padding: var(--space-8);
+  background-color: var(--color-surface-container-low);
+  border-radius: var(--radius-md);
+  max-width: 16rem;
+  margin: 0 auto;
+}
+
+.badge-icon {
+  color: var(--color-primary);
+}
+
+.badge-text {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: var(--ls-h2);
+  line-height: var(--lh-h2);
+}
+
+.badge-sub {
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+@media (min-width: 769px) {
+  .accountability-layout {
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-16);
+  }
+
+  .accountability-badge {
+    margin: 0;
+    position: sticky;
+    top: calc(72px + var(--space-8));
+  }
+}
+
+/* ========================================
+   CTA SECTION — Navy background
+   ======================================== */
+
+.impact-cta-content {
+  text-align: center;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.impact-cta-content h2 {
+  color: var(--color-on-primary);
+  margin-bottom: var(--space-6);
+}
+
+.impact-cta-text {
+  color: var(--color-surface-container-highest);
+  font-size: var(--text-title-lg);
+  line-height: var(--lh-title);
+  margin-bottom: var(--space-8);
+}
+
+.impact-cta-btn {
+  background: var(--color-surface-container-lowest);
+  color: var(--color-primary);
+}
+
+.impact-cta-btn:hover {
+  background: var(--color-surface-container-high);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-button-hover);
+}
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .allocation-bar-fill {
+    transition: none;
+  }
+
+  .impact-cta-btn:hover {
+    transform: none;
+  }
+}

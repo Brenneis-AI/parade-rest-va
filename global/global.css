@@ -1,0 +1,751 @@
+/* Global Styles — Parade Rest Virginia */
+/* Design System: "The Modern Sentinel" — Editorial Command */
+/* Imports brand.css for all design tokens */
+
+@import url('brand.css');
+
+/* ========================================
+   CSS RESET / NORMALIZE
+   ======================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: var(--lh-body);
+  color: var(--color-on-surface-variant);
+  background-color: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+  font-family: var(--font-display);
+  color: var(--color-primary);
+}
+
+p {
+  overflow-wrap: break-word;
+}
+
+address {
+  font-style: normal;
+}
+
+blockquote {
+  margin: 0;
+}
+
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+}
+
+/* ========================================
+   BASE TYPOGRAPHY
+   ======================================== */
+
+h1 {
+  font-size: var(--text-h1);
+  font-weight: 800;
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
+}
+
+h2 {
+  font-size: var(--text-h2);
+  font-weight: 700;
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+}
+
+h3 {
+  font-size: var(--text-h3);
+  font-weight: 700;
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+h4 {
+  font-size: var(--text-title-lg);
+  font-weight: 600;
+  line-height: var(--lh-title);
+  font-family: var(--font-body);
+}
+
+p {
+  margin-bottom: var(--space-5);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+strong, b {
+  font-weight: 700;
+}
+
+small {
+  font-size: var(--text-body-sm);
+  line-height: var(--lh-body-sm);
+}
+
+/* ========================================
+   TYPOGRAPHY SCALE CLASSES
+   ======================================== */
+
+.display-lg {
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  font-weight: 900;
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  color: var(--color-primary);
+}
+
+.title-lg {
+  font-family: var(--font-body);
+  font-size: var(--text-title-lg);
+  font-weight: 600;
+  line-height: var(--lh-title);
+}
+
+.body-text {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: var(--lh-body);
+  color: var(--color-on-surface-variant);
+}
+
+.body-sm {
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  font-weight: 400;
+  line-height: var(--lh-body-sm);
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
+  line-height: var(--lh-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+
+.label-sm {
+  font-family: var(--font-body);
+  font-size: var(--text-label-sm);
+  font-weight: 500;
+  line-height: var(--lh-label);
+  letter-spacing: var(--ls-label-sm);
+}
+
+.caption {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-weight: 400;
+  line-height: var(--lh-caption);
+}
+
+/* Section label — gold uppercase marker above headings */
+.section-label {
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
+  line-height: var(--lh-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  display: block;
+  margin-bottom: var(--space-5);
+}
+
+/* ========================================
+   LAYOUT UTILITIES
+   ======================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+}
+
+.section {
+  padding-top: var(--section-padding);
+  padding-bottom: var(--section-padding);
+}
+
+/* Asymmetric editorial column */
+.editorial-column {
+  margin-left: var(--asymmetric-left);
+  margin-right: var(--asymmetric-right);
+}
+
+/* ========================================
+   SURFACE BACKGROUNDS
+   ======================================== */
+
+.bg-surface {
+  background-color: var(--color-surface);
+}
+
+.bg-surface-low {
+  background-color: var(--color-surface-container-low);
+}
+
+.bg-surface-container {
+  background-color: var(--color-surface-container);
+}
+
+.bg-surface-high {
+  background-color: var(--color-surface-container-high);
+}
+
+.bg-primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.bg-primary-gradient {
+  background: var(--gradient-primary);
+  color: var(--color-on-primary);
+}
+
+/* ========================================
+   GLASS / BLUR UTILITIES
+   ======================================== */
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+.glass-nav {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--hero-scrim);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.backdrop-overlay {
+  background: var(--backdrop-overlay);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target-min);
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-tracking-widest);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-base);
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* Primary — gradient CTA */
+.btn-primary {
+  background: var(--gradient-primary);
+  color: var(--color-on-primary);
+  box-shadow: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-button-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.95);
+}
+
+/* Secondary — white bg, gold text */
+.btn-secondary {
+  background-color: var(--color-surface-container-lowest);
+  color: var(--color-secondary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-surface-container-high);
+}
+
+/* Tertiary — text only */
+.btn-tertiary {
+  background: transparent;
+  color: var(--color-primary);
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+}
+
+.btn-tertiary:hover {
+  background-color: var(--color-surface-container-high);
+}
+
+/* Ghost button — for use on dark/hero backgrounds */
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--color-on-primary);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.20);
+}
+
+/* Gold button — for footer newsletter, secondary actions */
+.btn-gold {
+  background-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+}
+
+.btn-gold:hover {
+  background-color: var(--color-secondary-fixed-dim, #fabc2a);
+}
+
+/* ========================================
+   CARDS — Editorial Containers
+   ======================================== */
+
+.card {
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: box-shadow var(--transition-slow);
+  /* No border — No-Line Rule */
+  /* No shadow at rest — tonal layering provides elevation */
+}
+
+.card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.card-image {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-image);
+}
+
+.card:hover .card-image img {
+  transform: scale(1.05);
+}
+
+.card-content {
+  padding: var(--space-8);
+}
+
+.card-content h3 {
+  margin-bottom: var(--space-4);
+}
+
+/* ========================================
+   INPUT FIELDS — Clean Integration
+   ======================================== */
+
+.input-field {
+  width: 100%;
+  min-height: var(--input-min-height);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  color: var(--color-on-surface);
+  background-color: var(--input-bg);
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast);
+  outline: none;
+}
+
+.input-field::placeholder {
+  color: var(--color-text-lighter);
+}
+
+.input-field:focus {
+  border-color: var(--input-focus-border);
+}
+
+.input-field:focus + .input-label,
+.input-field:not(:placeholder-shown) + .input-label {
+  font-size: var(--text-label-sm);
+  color: var(--color-primary);
+}
+
+textarea.input-field {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Error state */
+.input-field.error {
+  border-color: var(--color-error);
+}
+
+.input-error-message {
+  font-size: var(--text-caption);
+  color: var(--color-error);
+  margin-top: var(--space-1);
+}
+
+/* ========================================
+   IMPACT CHIPS
+   ======================================== */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  background-color: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  font-family: var(--font-body);
+  font-size: var(--text-label-sm);
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+/* ========================================
+   STAT / METRIC DISPLAY
+   ======================================== */
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  font-weight: 900;
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+}
+
+.stat-label {
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: var(--ls-tracking-widest);
+  text-transform: uppercase;
+  margin-top: var(--space-1);
+}
+
+/* ========================================
+   BLOCKQUOTE / TESTIMONIAL
+   ======================================== */
+
+blockquote {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-primary);
+}
+
+cite {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* ========================================
+   RESPONSIVE GRID UTILITIES
+   ======================================== */
+
+.grid {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.grid-2 {
+  grid-template-columns: 1fr;
+}
+
+.grid-3 {
+  grid-template-columns: 1fr;
+}
+
+.grid-4 {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 769px) {
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ========================================
+   RESPONSIVE BREAKPOINTS
+   ======================================== */
+
+/* All breakpoints use min-width only — mobile-first */
+
+@media (min-width: 769px) {
+  h1 {
+    font-size: var(--text-h1);
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+  }
+
+  h3 {
+    font-size: var(--text-h3);
+  }
+
+  blockquote {
+    font-size: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  blockquote {
+    font-size: var(--text-h2);
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+
+/* Screen reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus visible — primary color ring */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Skip to content link */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--container-padding);
+  padding: 0.5rem 1rem;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  z-index: 100;
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .card:hover .card-image img {
+    transform: none;
+  }
+
+  .btn-primary:hover {
+    transform: none;
+  }
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+.text-primary { color: var(--color-primary); }
+.text-secondary { color: var(--color-secondary); }
+.text-on-primary { color: var(--color-on-primary); }
+.text-on-surface { color: var(--color-on-surface); }
+.text-on-surface-variant { color: var(--color-on-surface-variant); }
+.text-muted { color: var(--color-text-muted); }
+.text-lighter { color: var(--color-text-lighter); }
+.text-white { color: var(--color-on-primary); }
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-uppercase { text-transform: uppercase; }
+
+.font-display { font-family: var(--font-display); }
+.font-body { font-family: var(--font-body); }
+.font-black { font-weight: 900; }
+.font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
+.font-medium { font-weight: 500; }
+.font-light { font-weight: 300; }
+
+.tracking-tight { letter-spacing: var(--ls-display); }
+.tracking-wide { letter-spacing: var(--ls-tracking-wide); }
+.tracking-widest { letter-spacing: var(--ls-tracking-widest); }
+
+.rounded-sm { border-radius: var(--radius-sm); }
+.rounded-md { border-radius: var(--radius-md); }
+.rounded-full { border-radius: var(--radius-full); }
+
+.shadow-ambient { box-shadow: var(--shadow-ambient); }
+.shadow-none { box-shadow: none; }
+
+.w-full { width: 100%; }
+.max-w-container { max-width: var(--container-max); }
+
+.mx-auto { margin-left: auto; margin-right: auto; }
+.relative { position: relative; }
+.absolute { position: absolute; }
+.fixed { position: fixed; }
+.inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+.overflow-hidden { overflow: hidden; }
+.z-10 { z-index: 10; }
+.z-20 { z-index: 20; }
+.z-50 { z-index: 50; }
+
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: var(--space-2); }
+.gap-4 { gap: var(--space-5); }
+.gap-6 { gap: var(--space-6); }
+.gap-8 { gap: var(--space-8); }
+
+.hidden { display: none; }
+
+@media (min-width: 769px) {
+  .md-flex { display: flex; }
+  .md-grid { display: grid; }
+  .md-hidden { display: none; }
+  .md-block { display: block; }
+}
+
+@media (min-width: 1024px) {
+  .lg-flex { display: flex; }
+  .lg-block { display: block; }
+  .lg-hidden { display: none; }
+}

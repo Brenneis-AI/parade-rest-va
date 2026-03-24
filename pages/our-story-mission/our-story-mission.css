@@ -1,0 +1,441 @@
+/* Our Story & Mission — Parade Rest Virginia */
+/* Page-specific styles — uses brand.css variables only */
+
+/* ========================================
+   HERO
+   ======================================== */
+
+.story-hero {
+  position: relative;
+  min-height: 60vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding-top: 72px; /* nav height offset */
+}
+
+.story-hero-image-wrapper {
+  position: absolute;
+  inset: 0;
+}
+
+.story-hero-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-hero-content {
+  position: relative;
+  z-index: 2;
+  padding-top: var(--space-24);
+  padding-bottom: var(--section-padding);
+}
+
+.story-hero-text {
+  max-width: 42rem;
+}
+
+.story-hero-label {
+  color: var(--color-secondary-fixed, #ffdea3);
+}
+
+.story-hero-text h1 {
+  color: var(--color-on-primary);
+  margin-bottom: var(--space-6);
+}
+
+.story-hero-sub {
+  color: var(--color-surface-container-highest);
+  font-size: var(--text-title-lg);
+  font-weight: 400;
+  line-height: var(--lh-title);
+  max-width: 38rem;
+}
+
+@media (min-width: 769px) {
+  .story-hero {
+    min-height: 70vh;
+  }
+
+  .story-hero-text {
+    max-width: 50rem;
+    margin-left: var(--space-8);
+  }
+}
+
+/* ========================================
+   ORIGIN STORY — Asymmetric editorial
+   ======================================== */
+
+.origin-layout {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.origin-text {
+  margin-left: var(--asymmetric-left);
+  margin-right: var(--asymmetric-right);
+}
+
+.origin-text h2 {
+  margin-bottom: var(--space-6);
+}
+
+.origin-image-wrapper {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.origin-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.origin-text-continued {
+  margin-left: var(--asymmetric-left);
+  margin-right: var(--asymmetric-right);
+}
+
+@media (min-width: 769px) {
+  .origin-layout {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  .origin-text {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: var(--asymmetric-left);
+  }
+
+  .origin-image-wrapper {
+    grid-column: 2 / 3;
+    grid-row: 1 / 3;
+    align-self: center;
+    margin-right: var(--asymmetric-right);
+  }
+
+  .origin-text-continued {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: var(--asymmetric-left);
+  }
+}
+
+/* ========================================
+   MISSION & VALUES
+   ======================================== */
+
+.mission-layout {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.mission-statement-block {
+  margin-left: var(--asymmetric-left);
+  margin-right: var(--asymmetric-right);
+}
+
+.mission-statement-block h2 {
+  margin-bottom: var(--space-6);
+}
+
+.mission-statement {
+  font-size: var(--text-title-lg);
+  font-weight: 500;
+  line-height: var(--lh-title);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+}
+
+.values-block {
+  display: grid;
+  gap: var(--space-6);
+  margin-left: var(--asymmetric-left);
+  margin-right: var(--asymmetric-right);
+}
+
+.value-item {
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-md);
+  padding: var(--space-8);
+}
+
+.value-item h3 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-h3);
+}
+
+.value-item p {
+  margin-bottom: 0;
+}
+
+/* Stat callout — 17 years */
+.mission-stat-callout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: var(--radius-md);
+  padding: var(--space-12) var(--space-8);
+  margin-left: var(--asymmetric-left);
+  margin-right: var(--asymmetric-right);
+}
+
+.mission-stat-callout .stat-number {
+  color: var(--color-on-primary);
+  margin-bottom: var(--space-2);
+}
+
+.mission-stat-callout .stat-label {
+  color: var(--color-surface-container-highest);
+}
+
+@media (min-width: 769px) {
+  .values-block {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mission-stat-callout {
+    max-width: 28rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* ========================================
+   TIMELINE
+   ======================================== */
+
+.timeline-section h2 {
+  margin-left: var(--asymmetric-left);
+  margin-right: var(--asymmetric-right);
+  margin-bottom: var(--space-12);
+}
+
+.timeline-section .section-label {
+  margin-left: var(--asymmetric-left);
+  margin-right: var(--asymmetric-right);
+}
+
+.timeline {
+  position: relative;
+  margin-left: var(--asymmetric-left);
+  margin-right: var(--asymmetric-right);
+  padding-left: var(--space-8);
+}
+
+/* Vertical line */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(
+    to bottom,
+    var(--color-primary),
+    var(--color-primary-container),
+    var(--color-secondary)
+  );
+  border-radius: var(--radius-full);
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: var(--space-8);
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Dot on the timeline */
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--space-8) - 5px);
+  top: 0.35em;
+  width: 13px;
+  height: 13px;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-full);
+  border: 3px solid var(--color-surface);
+}
+
+.timeline-year {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-h3);
+  color: var(--color-primary);
+  line-height: var(--lh-h3);
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.timeline-event {
+  font-size: var(--text-body);
+  color: var(--color-on-surface-variant);
+  margin-bottom: 0;
+}
+
+.timeline-image-wrapper {
+  margin-top: var(--space-12);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.timeline-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+@media (min-width: 769px) {
+  .timeline {
+    padding-left: var(--space-12);
+  }
+
+  .timeline-item::before {
+    left: calc(-1 * var(--space-12) - 5px);
+  }
+
+  .timeline-image-wrapper {
+    max-width: 50rem;
+    margin-left: var(--asymmetric-left);
+  }
+}
+
+/* ========================================
+   CHARLOTTESVILLE CONNECTION
+   ======================================== */
+
+.cville-layout {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.cville-text {
+  margin-left: var(--asymmetric-left);
+  margin-right: var(--asymmetric-right);
+}
+
+.cville-text h2 {
+  margin-bottom: var(--space-6);
+}
+
+.cville-image-wrapper {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.cville-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.cville-text-continued {
+  margin-left: var(--asymmetric-left);
+  margin-right: var(--asymmetric-right);
+}
+
+@media (min-width: 769px) {
+  .cville-layout {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  .cville-text {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+    margin-left: 0;
+    margin-right: 0;
+    padding-right: var(--asymmetric-right);
+  }
+
+  .cville-image-wrapper {
+    grid-column: 1 / 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    margin-left: var(--asymmetric-left);
+  }
+
+  .cville-text-continued {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+    margin-left: 0;
+    margin-right: 0;
+    padding-right: var(--asymmetric-right);
+  }
+}
+
+/* ========================================
+   CTA SECTION — Navy background
+   ======================================== */
+
+.story-cta-content {
+  text-align: center;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.story-cta-content h2 {
+  color: var(--color-on-primary);
+  margin-bottom: var(--space-6);
+}
+
+.story-cta-text {
+  color: var(--color-surface-container-highest);
+  font-size: var(--text-title-lg);
+  line-height: var(--lh-title);
+  margin-bottom: var(--space-8);
+}
+
+.story-cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  justify-content: center;
+}
+
+.story-cta-btn-light {
+  background: var(--color-surface-container-lowest);
+  color: var(--color-primary);
+}
+
+.story-cta-btn-light:hover {
+  background: var(--color-surface-container-high);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-button-hover);
+}
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .story-cta-btn-light:hover {
+    transform: none;
+  }
+}
